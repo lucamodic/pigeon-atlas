@@ -120,8 +120,12 @@ export async function POST(req: Request) {
 
     return json(
       {
-        error: `Error interno del servidor. ID: ${errorId}`,
+        error: "Error interno del servidor",
         errorId,
+        file: "app/api/login/route.ts",
+        step,
+        message: err?.message ?? "Unknown error",
+        code: err?.code ?? null,
       },
       503,
     );
